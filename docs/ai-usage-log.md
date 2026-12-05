@@ -124,6 +124,24 @@ This changed two earlier decisions:
 
 It then wrote the README and the report.
 
+## 5 December: review
+
+**21:21** "Run ponytail (skill) on all commits and on the plan and on the diff of what you built. Fix all issues"
+
+- No skill by that name was installed, so the assistant used its built-in code review skill on the whole repository.
+- **Code.** The review found 12 bugs. All 12 were fixed in separate commits, each with a test:
+  - FreeSWITCH spans with fractions broke the Postgres insert.
+  - Picking the "unknown" agent showed nothing.
+  - A provider without a key failed every job.
+  - The AMI login could hang forever.
+  - The reconcile sweep could miss calls behind 500 failed ones.
+  - The backfill reached a day too far back.
+  - A simulator rate of 0 flooded the app.
+  - Some dialled numbers were not masked in raw records.
+  - Four small dashboard issues.
+- **Commits.** Each commit was checked out and tested on its own. All typecheck. From the API commit on, one end-to-end test failed when run in the evening; it was the backfill bug above, fixed now. Published history was not rewritten.
+- **Plan.** Comparing the plan with the code showed about 40 types and props declared in code files, against the rule from 13:43. They moved to the types files.
+
 ## What I decided and what the assistant decided
 
 - **My decisions:**
